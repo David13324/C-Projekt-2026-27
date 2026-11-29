@@ -5,6 +5,41 @@
 
 #define zeilen 13
 #define spalten 20
+#define MAX_REGALE 26
+
+
+//Regal finden und Position speichern
+
+struct Regale{
+    char buchstabe;
+    int zeile;
+    int spalte;
+};
+
+
+int finde_regale_lager(char matrix[zeilen][spalten], struct Regale regale[]){
+        int i = 0;
+        int j = 0;
+        int anzahl = 0;
+
+        while(i < zeilen){
+
+            j = 0;
+            while(matrix[i][j] != '\0'){
+                if(matrix[i][j] <= 'Z' && matrix[i][j] >= 'A' && anzahl < MAX_REGALE){
+                regale[anzahl].buchstabe = matrix[i][j];
+                regale[anzahl].zeile = i;
+                regale[anzahl]. spalte = j;
+                anzahl = anzahl + 1;
+                }
+                j = j + 1;
+            }
+            i = i + 1;
+        }
+        return anzahl;
+}
+   
+
 
 
 //Funktion Startpunkt des Lagers finden
@@ -53,16 +88,16 @@ int main(){
 //Lagergrafik
 char matrix[zeilen][spalten] = {
     "###################",
-    "#...R3............#",
+    "#....D............#",
     "#.................#",
     "#.................#",
     "#.................#",
-    "#..............R4.#",
+    "#...............C.#",
     "#.................#",
     "#.................#",
     "#.................#",
-    "#.R2..............#",
-    "#.........R1......@",
+    "#..A..............#",
+    "#..........B......@",
     "#.................#",
     "###################",
  };   
@@ -76,24 +111,20 @@ int spalte = 0;
 
 finde_start_lager(matrix, &zeile, &spalte);
 
-printf("Zeile %d, Spalte %d", zeile, spalte);
+printf("Zeile %d, Spalte %d\n", zeile, spalte);
 
 
+// Ausgabe Position der Regale finden
 
+struct Regale regale[MAX_REGALE];
+int i = 0;
 
+int result = finde_regale_lager(matrix, regale);
 
-
-
-
-
-
-
-
-
-
-
-
-
+while(i < result){
+    printf("Regal: %c Zeile: %d Spalte: %d\n", regale[i].buchstabe, regale[i].zeile, regale[i].spalte);
+    i = i + 1;
+}
 
 
 
