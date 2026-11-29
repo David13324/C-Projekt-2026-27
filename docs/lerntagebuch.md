@@ -55,6 +55,30 @@ Funktion schreiben, die den Eingang `@` im Lager findet.
 
 - Funktion `finde_start_lager` gibt die Position des Eingangs zurück
 
----
+------------------------------------------------------------------------------------------------------
 
+## Eintrag 3 – 29.11.2026
+
+### Planung
+
+Alle Regale im Lager finden und speichern.
+
+### Herausforderungen
+
+- Mehrere Regale mit Buchstabe, Zeile und Spalte speichern
+- Fehler „incompatible pointer type“
+
+### Lösungsansätze
+
+- `struct Regale` und ein Array davon
+- Regale werden mit `>= 'A'` und `<= 'Z'` erkannt (ASCII)
+- Fehler: `regale` war in `main` noch ein `int`-Array
+
+**Verworfene Ideen:**
+
+- Jedes Zeichen mit allen 26 Buchstaben einzeln vergleichen: zu kompliziert
+
+### Ergebnisse
+
+- Funktion `finde_regale_lager` findet alle Regale
 
