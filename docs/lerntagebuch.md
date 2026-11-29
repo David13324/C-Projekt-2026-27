@@ -1,0 +1,60 @@
+# Lerntagebuch – Lagerroboter
+
+C-Projekt 2026/27 – Algorithmen in C, 1. Semester, Fachhochschule Dornbirn
+
+--------------------------------------------------------------------------------------------------------
+
+## Eintrag 1 – 27.11.2026
+
+### Planung
+
+Lager als Matrix anlegen und mit einer Funktion ausgeben.
+
+### Herausforderungen
+
+- Fehlermeldung bei `int main(){`
+- Nach jeder Zeile wurde ein „NUL“ ausgegeben
+
+### Lösungsansätze
+
+- Zeile neu eingetippt, vermutlich ein unsichtbares Zeichen vom Kopieren
+- Die Schleife lief bis zur Array-Breite und gab das `'\0'` mit aus. Jetzt läuft sie nur bis `'\0'`.
+
+**Verworfene Ideen:**
+
+- `spalten - 1` als Schleifengrenze: funktioniert nur, wenn alle Zeilen gleich lang sind
+
+### Ergebnisse
+
+- Lager als Matrix mit `#define` für die Größe
+- Eingang in der Wand, markiert mit `@`
+- Funktion `printlager` gibt das Lager aus
+
+--------------------------------------------------------------------------------------------------------
+
+## Eintrag 2 – 28.11.2026
+
+### Planung
+
+Funktion schreiben, die den Eingang `@` im Lager findet.
+
+### Herausforderungen
+
+- Eine Funktion kann mit `return` nur einen Wert zurückgeben, gebraucht werden aber Zeile und Spalte
+
+### Lösungsansätze
+
+- Zeile und Spalte über zwei Zeiger an `main` zurückgeben
+- Fehler: Die Zeiger-Parameter hießen gleich wie die Schleifenzähler `i` und `j`. Umbenannt in `zeile` und `spalte`.
+
+**Verworfene Ideen:**
+
+- `return zeile; return spalte;`: funktioniert nicht, da `return` die Funktion sofort beendet
+
+### Ergebnisse
+
+- Funktion `finde_start_lager` gibt die Position des Eingangs zurück
+
+---
+
+
