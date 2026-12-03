@@ -18,7 +18,7 @@ Das Projekt verbindet zwei klassische algorithmische Problemstellungen:
 - Lagerplan sowie Regale und Pakete aus Dateien einlesen
 - Kürzeste Wege im Lager mit einer Breitensuche berechnen
 - Pakete den Regalen der passenden Kategorie zuweisen
-- Ergebnis nachvollziehbar in eine Datei schreiben
+
 
 ## Rahmenbedingungen
 
@@ -179,11 +179,9 @@ Bewusst nicht Teil des Projekts:
 
 ## Mögliche Erweiterungen
 
-- Pakete vor der Zuweisung nach Größe sortieren und die Ergebnisse vergleichen
 - Ausweichregal für Pakete, deren Kategorie voll ist
 - Zufallsgenerator für Lagerpläne
 
 ## Dokumentation
 
 - [Lerntagebuch](docs/lerntagebuch.md)
-- [Fahrplan](docs/fahrplan.md)
