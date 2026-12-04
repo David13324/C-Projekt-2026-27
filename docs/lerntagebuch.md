@@ -13,11 +13,10 @@ Lager als Matrix anlegen und mit einer Funktion ausgeben.
 ### Herausforderungen
 
 - Fehlermeldung bei `int main(){`
-- Nach jeder Zeile wurde ein „NUL“ ausgegeben
 
 ### Lösungsansätze
 
-- Zeile neu eingetippt, vermutlich ein unsichtbares Zeichen vom Kopieren
+- Zeile neu eingetippt.
 - Die Schleife lief bis zur Array-Breite und gab das `'\0'` mit aus. Jetzt läuft sie nur bis `'\0'`.
 
 **Verworfene Ideen:**

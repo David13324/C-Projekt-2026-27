@@ -18,7 +18,7 @@ Das Projekt verbindet zwei klassische algorithmische Problemstellungen:
 - Lagerplan sowie Regale und Pakete aus Dateien einlesen
 - Kürzeste Wege im Lager mit einer Breitensuche berechnen
 - Pakete den Regalen der passenden Kategorie zuweisen
-- Ergebnis nachvollziehbar in eine Datei schreiben
+
 
 ## Rahmenbedingungen
 
@@ -95,7 +95,7 @@ Ein Paket ist nicht einlagerbar, wenn es kein erreichbares Regal seiner Kategori
 
 Vom Eingang aus wird das Lager mit einer Breitensuche durchlaufen. Dabei werden zuerst alle Felder mit Abstand 1 besucht, dann alle mit Abstand 2 usw. Da jeder Schritt gleich viel kostet, findet die Breitensuche so automatisch den kürzesten Weg zu jedem erreichbaren Feld.
 
-- **Warum BFS?** Sie ist einfach umzusetzen und liefert bei gleichen Schrittkosten garantiert den kürzesten Weg. Eine Tiefensuche (DFS) würde zwar einen Weg finden, aber nicht unbedingt den kürzesten.
+- **Warum BFS?** Sie ist einfach umzusetzen und liefert bei gleichen Schrittkosten garantiert den kürzesten Weg. 
 - **Laufzeit:** Jedes Feld wird höchstens einmal besucht. Die Laufzeit wächst also linear mit der Größe des Lagers (Breite × Höhe).
 - **Benötigte Datenstruktur:** eine selbst implementierte Warteschlange (Queue)
 
@@ -110,12 +110,6 @@ Die Pakete werden der Reihe nach bearbeitet. Für jedes Paket werden nur die Reg
 3. noch genug freien Platz haben.
 
 Von diesen Regalen wird das nächstgelegene gewählt. Danach wird der freie Platz des Regals verringert. Gibt es kein solches Regal, wird das Paket als nicht einlagerbar markiert.
-
-Diese Vorgehensweise nennt man **Greedy** („gierig“): Für jedes Paket wird sofort die im Moment beste Wahl getroffen, ohne auf spätere Pakete Rücksicht zu nehmen.
-
-- **Warum feste Kategorien?** Gleiche Waren liegen immer an derselben Stelle. Das entspricht realen Lagern und macht das spätere Wiederfinden einfacher.
-- **Warum Greedy?** Die Strategie ist schnell und leicht nachvollziehbar.
-- **Grenzen:** Ist ein Regal einer Kategorie voll, wird nicht auf ein Regal einer anderen Kategorie ausgewichen, auch wenn dort Platz wäre. Außerdem findet die Greedy-Strategie nicht in jedem Fall die beste Verteilung innerhalb einer Kategorie.
 
 ### Ablauf
 
@@ -185,11 +179,9 @@ Bewusst nicht Teil des Projekts:
 
 ## Mögliche Erweiterungen
 
-- Pakete vor der Zuweisung nach Größe sortieren und die Ergebnisse vergleichen
 - Ausweichregal für Pakete, deren Kategorie voll ist
 - Zufallsgenerator für Lagerpläne
 
 ## Dokumentation
 
 - [Lerntagebuch](docs/lerntagebuch.md)
-- [Fahrplan](docs/fahrplan.md)
