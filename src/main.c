@@ -6,6 +6,47 @@
 #define zeilen 13
 #define spalten 20
 #define MAX_REGALE 26
+#define MAX_QUEUE 100
+
+
+//Funktion und Struct für die Queue
+
+struct Queue{
+    int ende;
+    int start;
+    int queue[100];
+};
+void queue_init(struct Queue *q){
+    (*q).start = 0;
+    (*q).ende = 0;
+}
+int queue_leer(struct Queue *p){
+    if((*p).start == (*p).ende){
+        return 1;
+    }else{
+        return 0;
+    }
+}
+
+int queue_einfügen(struct Queue *p, int wert){
+
+ if((*p).ende >= MAX_QUEUE){
+    return 0;
+ }
+    (*p).queue[(*p).ende] = wert;
+    (*p).ende = (*p).ende + 1;
+  
+  return 1;
+}
+
+int queue_herausnehmen(struct Queue *p){
+    int temp;
+    temp = p->queue[p->start];
+    (*p).start = (*p).start + 1;
+    return temp;
+}
+
+
 
 
 //Regal finden und Position speichern
@@ -84,6 +125,22 @@ void print_lager(char matrix[zeilen][spalten]){
 }
 
 int main(){
+
+
+//Queue erstellen
+
+struct Queue first_queue;
+queue_init(&first_queue);
+
+queue_einfügen(&first_queue, 5);
+queue_einfügen(&first_queue, 8);
+queue_einfügen(&first_queue, 3);
+
+while(!queue_leer(&first_queue)){
+    printf("%d\n", queue_herausnehmen(&first_queue));
+}
+
+
 
 //Lagergrafik
 char matrix[zeilen][spalten] = {

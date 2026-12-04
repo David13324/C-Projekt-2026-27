@@ -82,3 +82,24 @@ Alle Regale im Lager finden und speichern.
 
 - Funktion `finde_regale_lager` findet alle Regale
 
+---------------------------------------------------------------------------------------------------
+
+## Eintrag 4 – 04.12.2026
+
+### Planung
+
+Queue für die Breitensuche bauen.
+
+### Herausforderungen
+
+- Ausgabe 0, 1, 2 statt 5, 8, 3
+
+### Lösungsansätze
+
+- Es wurde `start` zurückgegeben statt `queue[start]`
+
+### Ergebnisse
+
+- Queue funktioniert: 5, 8, 3 rein → 5, 8, 3 raus
+
+--------------------------------------------------------------------------------------------------
