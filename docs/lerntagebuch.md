@@ -102,3 +102,25 @@ Queue für die Breitensuche bauen.
 - Queue funktioniert: 5, 8, 3 rein → 5, 8, 3 raus
 
 --------------------------------------------------------------------------------------------------
+
+## Eintrag 5 – 07.12.2026
+
+### Planung
+
+Breitensuche vorbereiten.
+
+### Herausforderungen
+
+- Fehler „undeclared“ beim Aufruf von `bfs`
+
+### Lösungsansätze
+
+- `bfs` erst nach `finde_start_lager` aufrufen
+
+### Ergebnisse
+
+- Abstands-Array: alle `-1`, Eingang `0`
+- Queue speichert Zeile und Spalte
+
+-------------------------------------------------------------------------------------------------
+

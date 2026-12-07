@@ -15,6 +15,8 @@ struct Queue{
     int ende;
     int start;
     int queue[100];
+    int q_zeile[MAX_QUEUE];
+    int q_spalte[MAX_QUEUE];
 };
 void queue_init(struct Queue *q){
     (*q).start = 0;
@@ -28,22 +30,22 @@ int queue_leer(struct Queue *p){
     }
 }
 
-int queue_einfügen(struct Queue *p, int wert){
+int queue_einfügen(struct Queue *p, int zeile, int spalte){
 
  if((*p).ende >= MAX_QUEUE){
     return 0;
  }
-    (*p).queue[(*p).ende] = wert;
+    (*p).q_zeile[(*p).ende] = zeile;
+    (*p).q_spalte[(*p).ende] = spalte;
     (*p).ende = (*p).ende + 1;
   
   return 1;
 }
 
-int queue_herausnehmen(struct Queue *p){
-    int temp;
-    temp = p->queue[p->start];
+int queue_herausnehmen(struct Queue *p, int *zeile, int *spalte){
+    *zeile = (*p).q_zeile[(*p).start];
+    *spalte = (*p).q_spalte[(*p).start];
     (*p).start = (*p).start + 1;
-    return temp;
 }
 
 
@@ -124,6 +126,42 @@ void print_lager(char matrix[zeilen][spalten]){
 
 }
 
+//Breitensuche Funktion erstellen
+
+void bfs(int breitensuche[zeilen][spalten], int eingang_zeile, int eingang_spalte){
+    int i = 0;
+    int j = 0;
+    while(i < zeilen){
+
+        j = 0;
+        while(j < spalten){
+            breitensuche[i][j] = -1;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    breitensuche[eingang_zeile][eingang_spalte] = 0;
+
+}
+//Breitensuche ausgenben
+
+void ausgabe_bfs(int breitensuche[zeilen][spalten]){
+int i = 0;
+int j = 0;
+
+while(i < zeilen){
+
+    j = 0;
+    while(j < spalten){
+        printf("%3d", breitensuche[i][j]);
+        j = j + 1;
+    }
+    i = i + 1;
+    printf("\n");
+}
+}
+
+
 int main(){
 
 
@@ -132,12 +170,15 @@ int main(){
 struct Queue first_queue;
 queue_init(&first_queue);
 
-queue_einfügen(&first_queue, 5);
-queue_einfügen(&first_queue, 8);
-queue_einfügen(&first_queue, 3);
+queue_einfügen(&first_queue, 1,2);
+queue_einfügen(&first_queue, 3,4);
+queue_einfügen(&first_queue, 5,6);
 
+int z;
+int s;
 while(!queue_leer(&first_queue)){
-    printf("%d\n", queue_herausnehmen(&first_queue));
+    queue_herausnehmen(&first_queue, &z, &s);
+    printf("Zeile %d, Spalte %d\n", z, s);
 }
 
 
@@ -182,6 +223,14 @@ while(i < result){
     printf("Regal: %c Zeile: %d Spalte: %d\n", regale[i].buchstabe, regale[i].zeile, regale[i].spalte);
     i = i + 1;
 }
+
+//Breitensuche erstellen und mit printf ausgeben
+
+int breitensuche[zeilen][spalten];
+
+bfs(breitensuche, zeile, spalte);
+
+ausgabe_bfs(breitensuche);
 
 
 
