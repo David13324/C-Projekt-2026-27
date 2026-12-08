@@ -124,3 +124,41 @@ Breitensuche vorbereiten.
 
 -------------------------------------------------------------------------------------------------
 
+## Eintrag 6 – 08.12.2026
+
+
+### Planung
+
+Gestartet mit dem Code für BFS 
+
+### Herausforderungen
+
+-Die Logik dahinter zu verstehen um umzusetzen.
+-Musste mich erst darüber informieren wie der Ablauf und Aufbau erstellt wird.
+
+### Ergebnisse
+
+Das int Array ändert jetzt seine Zahlen auf die jeweiligen Abstände. Also
+wie weit es vom eingang entfernt ist.
+
+-----------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

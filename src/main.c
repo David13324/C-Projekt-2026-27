@@ -6,7 +6,7 @@
 #define zeilen 13
 #define spalten 20
 #define MAX_REGALE 26
-#define MAX_QUEUE 100
+#define MAX_QUEUE (zeilen * spalten)
 
 
 //Funktion und Struct für die Queue
@@ -128,7 +128,7 @@ void print_lager(char matrix[zeilen][spalten]){
 
 //Breitensuche Funktion erstellen
 
-void bfs(int breitensuche[zeilen][spalten], int eingang_zeile, int eingang_spalte){
+void bfs(char matrix[zeilen][spalten], int breitensuche[zeilen][spalten], int eingang_zeile, int eingang_spalte){
     int i = 0;
     int j = 0;
     while(i < zeilen){
@@ -142,7 +142,36 @@ void bfs(int breitensuche[zeilen][spalten], int eingang_zeile, int eingang_spalt
     }
     breitensuche[eingang_zeile][eingang_spalte] = 0;
 
+    struct Queue p;
+queue_init(&p);
+queue_einfügen(&p, eingang_zeile, eingang_spalte);
+
+int z;
+int s;
+while(!queue_leer(&p)){
+ queue_herausnehmen(&p, &z, &s);
+ if((s - 1) >= 0 && matrix[z][s-1] == '.' && breitensuche[z][s - 1] == -1){            //links wird überrpüft
+    breitensuche[z][s-1] = breitensuche[z][s] + 1;
+    queue_einfügen(&p,z, s-1);
 }
+ if((s + 1) < spalten && matrix[z][s+1] == '.' && breitensuche[z][s + 1] == -1){      //rechts wird überrpüft
+    breitensuche[z][s + 1] = breitensuche[z][s] + 1;
+    queue_einfügen(&p,z, s + 1);
+ }
+ 
+ if((z - 1) >= 0 && matrix[z - 1][s] == '.' && breitensuche[z - 1][s] == -1){          //oben wird überrpüft
+    breitensuche[z - 1][s] = breitensuche[z][s] + 1;
+    queue_einfügen(&p,z - 1, s);
+ }
+
+ if((z + 1) < zeilen && matrix[z + 1][s] == '.' && breitensuche[z + 1][s] == -1){       //unten wird überrpüft
+    breitensuche[z + 1][s] = breitensuche[z][s] + 1;
+    queue_einfügen(&p,z + 1, s);
+}
+
+}
+}
+
 //Breitensuche ausgenben
 
 void ausgabe_bfs(int breitensuche[zeilen][spalten]){
@@ -228,7 +257,7 @@ while(i < result){
 
 int breitensuche[zeilen][spalten];
 
-bfs(breitensuche, zeile, spalte);
+bfs(matrix,breitensuche, zeile, spalte);
 
 ausgabe_bfs(breitensuche);
 
