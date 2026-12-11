@@ -150,23 +150,32 @@ int z;
 int s;
 while(!queue_leer(&p)){
  queue_herausnehmen(&p, &z, &s);
- if((s - 1) >= 0 && matrix[z][s-1] == '.' && breitensuche[z][s - 1] == -1){            //links wird überrpüft
+ if((s - 1) >= 0 && (matrix[z][s-1] == '.' || matrix[z][s-1] >= 'A' && matrix[z][s-1] <= 'Z') && breitensuche[z][s - 1] == -1){              //links wird überrpüft
     breitensuche[z][s-1] = breitensuche[z][s] + 1;
-    queue_einfügen(&p,z, s-1);
-}
- if((s + 1) < spalten && matrix[z][s+1] == '.' && breitensuche[z][s + 1] == -1){      //rechts wird überrpüft
-    breitensuche[z][s + 1] = breitensuche[z][s] + 1;
-    queue_einfügen(&p,z, s + 1);
- }
- 
- if((z - 1) >= 0 && matrix[z - 1][s] == '.' && breitensuche[z - 1][s] == -1){          //oben wird überrpüft
-    breitensuche[z - 1][s] = breitensuche[z][s] + 1;
-    queue_einfügen(&p,z - 1, s);
+    if(matrix[z][s-1] == '.'){
+        queue_einfügen(&p,z, s-1);
+    }
  }
 
- if((z + 1) < zeilen && matrix[z + 1][s] == '.' && breitensuche[z + 1][s] == -1){       //unten wird überrpüft
+ if((s + 1) < spalten && (matrix[z][s+1] == '.' || matrix[z][s+1] >= 'A' && matrix[z][s+1] <= 'Z') && breitensuche[z][s + 1] == -1){         //rechts wird überrpüft
+    breitensuche[z][s + 1] = breitensuche[z][s] + 1;
+    if(matrix[z][s+1] == '.'){
+        queue_einfügen(&p,z, s + 1);
+    }
+ }
+ 
+ if((z - 1) >= 0 && (matrix[z - 1][s] == '.' || matrix[z - 1][s] <= 'Z' && matrix[z - 1][s] >= 'A') && breitensuche[z - 1][s] == -1){           //oben wird überrpüft
+    breitensuche[z - 1][s] = breitensuche[z][s] + 1;
+    if(matrix[z - 1][s] == '.'){
+        queue_einfügen(&p,z - 1, s);
+    }
+ }
+
+ if((z + 1) < zeilen && (matrix[z + 1][s] == '.' || matrix[z + 1][s] <= 'Z' && matrix[z + 1][s] >= 'A') && breitensuche[z + 1][s] == -1){         //unten wird überrpüft
     breitensuche[z + 1][s] = breitensuche[z][s] + 1;
-    queue_einfügen(&p,z + 1, s);
+    if(matrix[z + 1][s] == '.'){
+        queue_einfügen(&p,z + 1, s);
+    }
 }
 
 }
@@ -229,7 +238,7 @@ char matrix[zeilen][spalten] = {
     "###################",
  };   
 print_lager(matrix);
-//______________________________________
+
 
 //Ausgabe Startpunkt des Lagers finden
 
@@ -265,3 +274,5 @@ ausgabe_bfs(breitensuche);
 
 return 0;
 }
+
+
