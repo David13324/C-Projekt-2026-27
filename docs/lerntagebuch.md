@@ -8,26 +8,26 @@ C-Projekt 2026/27 – Algorithmen in C, 1. Semester, Fachhochschule Dornbirn
 
 ### Planung
 
-Lager als Matrix anlegen und mit einer Funktion ausgeben.
+Lager als Matrix anlegen und ausgeben.
 
 ### Herausforderungen
 
-- Fehlermeldung bei `int main(){`
+- Fehlermeldung bei int main(){
 
 ### Lösungsansätze
 
-- Zeile neu eingetippt.
-- Die Schleife lief bis zur Array-Breite und gab das `'\0'` mit aus. Jetzt läuft sie nur bis `'\0'`.
+- Zeile neu eingetippt, dann ging es
+- Schleife hat '\0' mit ausgegeben, läuft jetzt nur bis '\0'
 
 **Verworfene Ideen:**
 
-- `spalten - 1` als Schleifengrenze: funktioniert nur, wenn alle Zeilen gleich lang sind
+- spalten - 1 als Grenze: geht nur bei gleich langen Zeilen
 
 ### Ergebnisse
 
-- Lager als Matrix mit `#define` für die Größe
-- Eingang in der Wand, markiert mit `@`
-- Funktion `printlager` gibt das Lager aus
+- Lager als Matrix, Größe mit #define
+- Eingang in der Wand mit @
+- printlager gibt das Lager aus
 
 --------------------------------------------------------------------------------------------------------
 
@@ -35,24 +35,24 @@ Lager als Matrix anlegen und mit einer Funktion ausgeben.
 
 ### Planung
 
-Funktion schreiben, die den Eingang `@` im Lager findet.
+Eingang @ im Lager finden.
 
 ### Herausforderungen
 
-- Eine Funktion kann mit `return` nur einen Wert zurückgeben, gebraucht werden aber Zeile und Spalte
+- return gibt nur einen Wert zurück, ich brauch aber Zeile und Spalte
 
 ### Lösungsansätze
 
-- Zeile und Spalte über zwei Zeiger an `main` zurückgeben
-- Fehler: Die Zeiger-Parameter hießen gleich wie die Schleifenzähler `i` und `j`. Umbenannt in `zeile` und `spalte`.
+- Zeile und Spalte über zwei Zeiger zurückgeben
+- Fehler: Zeiger hießen gleich wie i und j, umbenannt in zeile und spalte
 
 **Verworfene Ideen:**
 
-- `return zeile; return spalte;`: funktioniert nicht, da `return` die Funktion sofort beendet
+- return zeile; return spalte; geht nicht, Funktion hört beim ersten return auf
 
 ### Ergebnisse
 
-- Funktion `finde_start_lager` gibt die Position des Eingangs zurück
+- finde_start_lager findet den Eingang
 
 ------------------------------------------------------------------------------------------------------
 
@@ -60,26 +60,26 @@ Funktion schreiben, die den Eingang `@` im Lager findet.
 
 ### Planung
 
-Alle Regale im Lager finden und speichern.
+Alle Regale finden und speichern.
 
 ### Herausforderungen
 
-- Mehrere Regale mit Buchstabe, Zeile und Spalte speichern
+- Buchstabe, Zeile und Spalte für mehrere Regale speichern
 - Fehler „incompatible pointer type“
 
 ### Lösungsansätze
 
-- `struct Regale` und ein Array davon
-- Regale werden mit `>= 'A'` und `<= 'Z'` erkannt (ASCII)
-- Fehler: `regale` war in `main` noch ein `int`-Array
+- struct Regale und Array davon
+- Regale erkennen mit >= 'A' und <= 'Z' (ASCII)
+- Fehler: regale war in main noch ein int-Array
 
 **Verworfene Ideen:**
 
-- Jedes Zeichen mit allen 26 Buchstaben einzeln vergleichen: zu kompliziert
+- Mit allen 26 Buchstaben einzeln vergleichen: zu umständlich
 
 ### Ergebnisse
 
-- Funktion `finde_regale_lager` findet alle Regale
+- finde_regale_lager findet alle Regale
 
 ---------------------------------------------------------------------------------------------------
 
@@ -91,15 +91,15 @@ Queue für die Breitensuche bauen.
 
 ### Herausforderungen
 
-- Ausgabe 0, 1, 2 statt 5, 8, 3
+- 5, 8, 3 rein, aber 0, 1, 2 raus
 
 ### Lösungsansätze
 
-- Es wurde `start` zurückgegeben statt `queue[start]`
+- Hab start zurückgegeben statt queue[start]
 
 ### Ergebnisse
 
-- Queue funktioniert: 5, 8, 3 rein → 5, 8, 3 raus
+- Queue geht: 5, 8, 3 rein und raus
 
 --------------------------------------------------------------------------------------------------
 
@@ -111,54 +111,32 @@ Breitensuche vorbereiten.
 
 ### Herausforderungen
 
-- Fehler „undeclared“ beim Aufruf von `bfs`
+- Fehler „undeclared“ bei bfs
 
 ### Lösungsansätze
 
-- `bfs` erst nach `finde_start_lager` aufrufen
+- bfs erst nach finde_start_lager aufrufen
 
 ### Ergebnisse
 
-- Abstands-Array: alle `-1`, Eingang `0`
+- Abstands-Array: überall -1, Eingang 0
 - Queue speichert Zeile und Spalte
 
 -------------------------------------------------------------------------------------------------
 
 ## Eintrag 6 – 08.12.2026
 
-
 ### Planung
 
-Gestartet mit dem Code für BFS 
+Mit dem Code für BFS angefangen.
 
 ### Herausforderungen
 
--Die Logik dahinter zu verstehen um umzusetzen.
--Musste mich erst darüber informieren wie der Ablauf und Aufbau erstellt wird.
+- Logik dahinter verstehen
+- Erst nachlesen, wie BFS abläuft
 
 ### Ergebnisse
 
-Das int Array ändert jetzt seine Zahlen auf die jeweiligen Abstände. Also
-wie weit es vom eingang entfernt ist.
+- Array zeigt jetzt bei jedem Feld den Abstand zum Eingang
 
 -----------------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
