@@ -199,8 +199,50 @@ while(i < zeilen){
 }
 }
 
+// Lager einlesen mit Textdatei
+
+
+int lager_einlesen(char matrix[zeilen][spalten], char dateiname[]){
+   
+     FILE *datei = fopen(dateiname, "r");
+     if(datei == NULL){
+        printf("Datei: %s nicht gefunden\n", dateiname);
+        return 0;
+     }
+
+int i = 0;
+int j = 0;
+
+while(i < zeilen){
+
+    j = 0;
+    while(j < spalten){
+        matrix[i][j] = '#';
+        j = j + 1;
+    }
+    i = i + 1;
+}
+i = 0;
+j = 0;
+char array[100];
+while(i < zeilen && fgets(array, 100, datei) != NULL){
+   
+    j = 0;
+    while(j < spalten - 1 && array[j] != '\n' && array[j] != '\r' && array[j] != '\0'){
+        matrix[i][j] = array[j];
+        j = j + 1;
+    }
+    matrix[i][j] = '\0';
+    i = i + 1;
+}
+
+fclose(datei);
+return 1;
+
+}
 
 int main(){
+
 
 
 //Queue erstellen
@@ -222,23 +264,12 @@ while(!queue_leer(&first_queue)){
 
 
 //Lagergrafik
-char matrix[zeilen][spalten] = {
-    "###################",
-    "#....D............#",
-    "#.................#",
-    "#.................#",
-    "#.................#",
-    "#...............C.#",
-    "#.................#",
-    "#.................#",
-    "#.................#",
-    "#..A..............#",
-    "#..........B......@",
-    "#.................#",
-    "###################",
- };   
-print_lager(matrix);
 
+char matrix[zeilen][spalten];
+if(lager_einlesen(matrix, "../daten/lager.txt") == 0){
+    return 1;
+}
+print_lager(matrix);
 
 //Ausgabe Startpunkt des Lagers finden
 

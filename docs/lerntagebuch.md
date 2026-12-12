@@ -1,142 +1,116 @@
-# Lerntagebuch – Lagerroboter
-
+Lerntagebuch – Lagerroboter
 C-Projekt 2026/27 – Algorithmen in C, 1. Semester, Fachhochschule Dornbirn
 
---------------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 1 – 27.11.2026
+Eintrag 1 – 27.11.2026
 
-### Planung
-
+Planung:
 Lager als Matrix anlegen und ausgeben.
 
-### Herausforderungen
-
+Herausforderungen:
 - Fehlermeldung bei int main(){
 
-### Lösungsansätze
-
+Lösungsansätze:
 - Zeile neu eingetippt, dann ging es
 - Schleife hat '\0' mit ausgegeben, läuft jetzt nur bis '\0'
 
-**Verworfene Ideen:**
-
-- spalten - 1 als Grenze: geht nur bei gleich langen Zeilen
-
-### Ergebnisse
-
+Ergebnisse:
 - Lager als Matrix, Größe mit #define
 - Eingang in der Wand mit @
 - printlager gibt das Lager aus
 
---------------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 2 – 28.11.2026
+Eintrag 2 – 28.11.2026
 
-### Planung
-
+Planung:
 Eingang @ im Lager finden.
 
-### Herausforderungen
-
+Herausforderungen:
 - return gibt nur einen Wert zurück, ich brauch aber Zeile und Spalte
 
-### Lösungsansätze
-
+Lösungsansätze:
 - Zeile und Spalte über zwei Zeiger zurückgeben
 - Fehler: Zeiger hießen gleich wie i und j, umbenannt in zeile und spalte
 
-**Verworfene Ideen:**
-
+Verworfene Ideen:
 - return zeile; return spalte; geht nicht, Funktion hört beim ersten return auf
 
-### Ergebnisse
-
+Ergebnisse:
 - finde_start_lager findet den Eingang
 
-------------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 3 – 29.11.2026
+Eintrag 3 – 29.11.2026
 
-### Planung
-
+Planung:
 Alle Regale finden und speichern.
 
-### Herausforderungen
-
+Herausforderungen:
 - Buchstabe, Zeile und Spalte für mehrere Regale speichern
 - Fehler „incompatible pointer type“
 
-### Lösungsansätze
-
+Lösungsansätze:
 - struct Regale und Array davon
 - Regale erkennen mit >= 'A' und <= 'Z' (ASCII)
-- Fehler: regale war in main noch ein int-Array
 
-**Verworfene Ideen:**
-
+Verworfene Ideen:
 - Mit allen 26 Buchstaben einzeln vergleichen: zu umständlich
 
-### Ergebnisse
-
+Ergebnisse:
 - finde_regale_lager findet alle Regale
 
----------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 4 – 04.12.2026
+Eintrag 4 – 04.12.2026
 
-### Planung
-
+Planung:
 Queue für die Breitensuche bauen.
 
-### Herausforderungen
-
-- 5, 8, 3 rein, aber 0, 1, 2 raus
-
-### Lösungsansätze
-
+Lösungsansätze:
 - Hab start zurückgegeben statt queue[start]
 
-### Ergebnisse
-
+Ergebnisse:
 - Queue geht: 5, 8, 3 rein und raus
 
---------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 5 – 07.12.2026
+Eintrag 5 – 07.12.2026
 
-### Planung
-
+Planung:
 Breitensuche vorbereiten.
 
-### Herausforderungen
-
-- Fehler „undeclared“ bei bfs
-
-### Lösungsansätze
-
+Lösungsansätze:
 - bfs erst nach finde_start_lager aufrufen
 
-### Ergebnisse
-
+Ergebnisse:
 - Abstands-Array: überall -1, Eingang 0
 - Queue speichert Zeile und Spalte
 
--------------------------------------------------------------------------------------------------
+----------
 
-## Eintrag 6 – 08.12.2026
+Eintrag 6 – 08.12.2026
 
-### Planung
-
+Planung:
 Mit dem Code für BFS angefangen.
 
-### Herausforderungen
-
+Herausforderungen:
 - Logik dahinter verstehen
 - Erst nachlesen, wie BFS abläuft
 
-### Ergebnisse
-
+Ergebnisse:
 - Array zeigt jetzt bei jedem Feld den Abstand zum Eingang
 
------------------------------------------------------------------------------------------------
+----------
+
+Eintrag 7 – 12.12.2026
+
+Planung:
+Lager aus einer Text-Datei einlesen.
+
+Herausforderungen:
+Für den Code zum Einlesen des Lagers brauchte ich Hilfe von der KI, da ich keinen Ansatz hatte, wie ich starten soll.
+
+Ergebnisse:
+-Code getestet und liest das lager von der Datei ein und startet im Terminal
