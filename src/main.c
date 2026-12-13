@@ -9,6 +9,20 @@
 #define MAX_QUEUE (zeilen * spalten)
 
 
+//Funktion um ASCII Werte in einer Datei umzuwandeln in Dezimalzahlen zum weiterrechnen
+
+
+int ascii_umwandlung(char ascii[]){
+int i = 0;
+int dezimal = 0;
+while(ascii[i] != '\0'){
+    dezimal = dezimal * 10 + (ascii[i] - '0');
+    i++;
+ }
+ return dezimal;
+}
+
+
 //Funktion und Struct für die Queue
 
 struct Queue{
