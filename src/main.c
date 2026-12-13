@@ -1,8 +1,6 @@
 
 #include <stdio.h>
 
-
-
 #define zeilen 13
 #define spalten 20
 #define MAX_REGALE 26
@@ -33,11 +31,11 @@ struct Queue{
     int q_spalte[MAX_QUEUE];
 };
 void queue_init(struct Queue *q){
-    (*q).start = 0;
-    (*q).ende = 0;
+    q->start = 0;
+    q->ende = 0;
 }
-int queue_leer(struct Queue *p){
-    if((*p).start == (*p).ende){
+int queue_leer(struct Queue *q){
+    if(q->start == q->ende){
         return 1;
     }else{
         return 0;
