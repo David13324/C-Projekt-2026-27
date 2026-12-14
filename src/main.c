@@ -20,6 +20,25 @@ while(ascii[i] != '\0'){
  return dezimal;
 }
 
+//Funktion 2 Texte vergleichen um zu schauen ob Regal und Paket die selbe Kategorie hat
+
+
+int vergleiche_texte(char a[], char b[]){
+    int i = 0;
+
+    while(a[i] != '\0' && b[i] != '\0'){
+        if(a[i] != b[i]){
+            return 0;
+        }
+        i = i + 1;
+    }
+    if(a[i] == '\0' && b[i] == '\0'){
+        return 1;
+    }
+    return 0;
+}
+
+
 
 //Funktion und Struct für die Queue
 
@@ -42,22 +61,22 @@ int queue_leer(struct Queue *q){
     }
 }
 
-int queue_einfügen(struct Queue *p, int zeile, int spalte){
+int queue_einfügen(struct Queue *q, int zeile, int spalte){
 
- if((*p).ende >= MAX_QUEUE){
+ if(q->ende >= MAX_QUEUE){
     return 0;
  }
-    (*p).q_zeile[(*p).ende] = zeile;
-    (*p).q_spalte[(*p).ende] = spalte;
-    (*p).ende = (*p).ende + 1;
+    q->q_zeile[q->ende] = zeile;
+    q->q_spalte[q->ende] = spalte;
+    q->ende = q->ende + 1;
   
   return 1;
 }
 
-int queue_herausnehmen(struct Queue *p, int *zeile, int *spalte){
-    *zeile = (*p).q_zeile[(*p).start];
-    *spalte = (*p).q_spalte[(*p).start];
-    (*p).start = (*p).start + 1;
+int queue_herausnehmen(struct Queue *q, int *zeile, int *spalte){
+    *zeile = q->q_zeile[q->start];
+    *spalte = q->q_spalte[q->start];
+    q->start = q->start + 1;
 }
 
 
@@ -312,6 +331,15 @@ int breitensuche[zeilen][spalten];
 bfs(matrix,breitensuche, zeile, spalte);
 
 ausgabe_bfs(breitensuche);
+
+
+//Funktion 2 Texte vergleichen Aufruf Main
+
+char test[] = "Buch";
+char test2[] = "Buecher";
+
+int outcome = vergleiche_texte(test, test2);
+printf("Der Test vergleich hat ergeben: %d\n", outcome);
 
 
 

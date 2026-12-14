@@ -72,7 +72,7 @@ Lösungsansätze:
 - Hab start zurückgegeben statt queue[start]
 
 Ergebnisse:
-- Queue geht: 5, 8, 3 rein und raus
+- Queue funktioniert: getestet mit 3 zufälligen Werten
 
 ----------
 
@@ -107,10 +107,36 @@ Ergebnisse:
 Eintrag 7 – 12.12.2026
 
 Planung:
-Lager aus einer Text-Datei einlesen.
+-Lager aus einer Text-Datei einlesen.
 
 Herausforderungen:
-Für den Code zum Einlesen des Lagers brauchte ich Hilfe von der KI, da ich keinen Ansatz hatte, wie ich starten soll.
+-Für den Code zum Einlesen des Lagers brauchte ich Hilfe von der KI, da ich keinen Ansatz hatte, wie ich starten soll.
 
 Ergebnisse:
 -Code getestet und liest das lager von der Datei ein und startet im Terminal
+
+---------
+
+Eintrag 8 - 13.12.2026
+
+Planung:
+Ascii Code in Ziffern umwandeln sodass mit ihnen weiter gearbeitet werden kann
+
+Herausforderungen:
+Ohne Probleme
+
+Ergebnis:
+Funktion funktioniert beim Testen wie erwartet.
+
+--------
+
+Eintrag 9 – 14.12.2026
+
+Planung:
+Zwei Texte vergleichen.
+
+Herausforderungen:
+- Strings kann man nicht mit "==" vergleichen
+
+Ergebnisse:
+- vergleiche_texte gibt 1 zurück wenn gleich, sonst 0
