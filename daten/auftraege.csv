@@ -1,0 +1,10 @@
+REGAL;A;Buecher;20
+REGAL;B;Elektronik;15
+REGAL;C;Werkzeug;25
+REGAL;D;Elektronik;30
+PAKET;Roman;Buecher;8
+PAKET;Monitor;Elektronik;12
+PAKET;Kabel;Elektronik;3
+PAKET;Laptop;Elektronik;10
+PAKET;Hammer;Werkzeug;5
+PAKET;Teddybaer;Spielzeug;4
