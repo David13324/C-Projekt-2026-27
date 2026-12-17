@@ -5,6 +5,31 @@
 #define spalten 20
 #define MAX_REGALE 26
 #define MAX_QUEUE (zeilen * spalten)
+#define MAX_PAKETE 50
+
+//struct Regale
+struct Regale{
+    char buchstabe;
+    int zeile;
+    int spalte;
+    char kategorie[20];
+    int kapazität;
+    int frei;
+    int abstand;
+};
+
+//struct Pakete
+
+struct Pakete{
+    char name;
+    char kategorie[20];
+    char regal[5];
+    int groesse;
+};
+
+
+
+
 
 
 //Funktion um ASCII Werte in einer Datei umzuwandeln in Dezimalzahlen zum weiterrechnen
@@ -37,8 +62,6 @@ int vergleiche_texte(char a[], char b[]){
     }
     return 0;
 }
-
-
 
 //Funktion und Struct für die Queue
 
@@ -84,11 +107,6 @@ int queue_herausnehmen(struct Queue *q, int *zeile, int *spalte){
 
 //Regal finden und Position speichern
 
-struct Regale{
-    char buchstabe;
-    int zeile;
-    int spalte;
-};
 
 
 int finde_regale_lager(char matrix[zeilen][spalten], struct Regale regale[]){
@@ -155,6 +173,23 @@ void print_lager(char matrix[zeilen][spalten]){
     i = i + 1;
 }
 
+}
+
+//Funktion: Aufträge einlesen
+
+int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, struct Pakete p[]){
+    FILE *datei = fopen(dateiname, "r");
+    if(datei == NULL){
+        printf("Datei: %s nicht gefunden\n", dateiname);
+        return 0;
+     }
+     char hilfsarray[100];
+     while(fgets(hilfsarray, 100, datei != NULL)){
+        printf("%s", hilfsarray);
+     }
+     fclose(datei);
+           
+    return 0;
 }
 
 //Breitensuche Funktion erstellen
@@ -273,6 +308,14 @@ return 1;
 }
 
 int main(){
+
+//Aufträge einlesen
+
+struct Pakete pakete[MAX_PAKETE];
+int anzahl_pakete = auftraege_einlesen("../daten/auftraege.csv", regale, result, pakete);
+
+
+
 
 
 
