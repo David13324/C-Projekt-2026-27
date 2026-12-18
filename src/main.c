@@ -184,9 +184,35 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
         return 0;
      }
      char hilfsarray[100];
+     char teile[4][30];
+     int i = 0;
+     int j = 0;
+     int nummer = 0;
      while(fgets(hilfsarray, 100, datei) != NULL){
-        printf("%s", hilfsarray);
+          
+
+        i = 0;
+        j = 0;
+        nummer = 0;
+          while(hilfsarray[nummer] != '\0' && hilfsarray[nummer] != '\n' && hilfsarray[nummer] != '\r'){
+             if(hilfsarray[nummer] == ';'){
+                teile[i][j] = '\0';
+                i = i + 1;
+                j = 0;
+            }else{
+                teile[i][j] = hilfsarray[nummer];
+                j = j + 1;
+            }
+            
+            
+     nummer = nummer + 1;
+
      }
+     
+
+      teile[i][j] = '\0';
+     printf("%s | %s | %s | %s\n", teile[0], teile[1], teile[2], teile[3]); // TEST
+     }      
      fclose(datei);
            
     return 0;
