@@ -121,7 +121,7 @@ int finde_regale_lager(char matrix[zeilen][spalten], struct Regale regale[]){
                 if(matrix[i][j] <= 'Z' && matrix[i][j] >= 'A' && anzahl < MAX_REGALE){
                 regale[anzahl].buchstabe = matrix[i][j];
                 regale[anzahl].zeile = i;
-                regale[anzahl]. spalte = j;
+                regale[anzahl].spalte = j;
                 anzahl = anzahl + 1;
                 }
                 j = j + 1;
@@ -184,7 +184,7 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
         return 0;
      }
      char hilfsarray[100];
-     while(fgets(hilfsarray, 100, datei != NULL)){
+     while(fgets(hilfsarray, 100, datei) != NULL){
         printf("%s", hilfsarray);
      }
      fclose(datei);
@@ -309,16 +309,6 @@ return 1;
 
 int main(){
 
-//Aufträge einlesen
-
-struct Pakete pakete[MAX_PAKETE];
-int anzahl_pakete = auftraege_einlesen("../daten/auftraege.csv", regale, result, pakete);
-
-
-
-
-
-
 //Queue erstellen
 
 struct Queue first_queue;
@@ -383,6 +373,19 @@ char test2[] = "Buecher";
 
 int outcome = vergleiche_texte(test, test2);
 printf("Der Test vergleich hat ergeben: %d\n", outcome);
+
+
+
+
+//Aufträge einlesen
+
+
+struct Pakete p[MAX_PAKETE];
+int anzahlpakete = auftraege_einlesen("../daten/auftraege.csv", regale, result, p);
+
+
+
+
 
 
 
