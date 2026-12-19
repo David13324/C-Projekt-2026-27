@@ -175,6 +175,18 @@ void print_lager(char matrix[zeilen][spalten]){
 
 }
 
+//Funktion um Text in ein Struct zu kopieren
+
+     void text_kopieren(char ziel[], char quelle[]){
+        int i = 0;
+
+        while(quelle[i] != '\0'){
+             ziel[i] = quelle[i];
+             i = i + 1;
+        }
+        ziel[i] = '\0';
+     }
+
 //Funktion: Aufträge einlesen
 
 int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, struct Pakete p[]){
@@ -205,29 +217,30 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
             }
             
             
-     nummer = nummer + 1;
-
+        nummer = nummer + 1;
+      
      }
 
-      teile[i][j] = '\0';
-     printf("%s | %s | %s | %s\n", teile[0], teile[1], teile[2], teile[3]); // TEST
+        teile[i][j] = '\0';
+        if(vergleiche_texte(teile[0], "REGAL") == 1){
+            int k = 0;
+            while(k < anzahlregale){
+                if(r[k].buchstabe == teile[1][0]){
+                    text_kopieren(r[k].kategorie, teile[2]);
+                    r[k].kapazität = ascii_umwandlung(teile[3]);
+                    r[k].frei = r[k].kapazität;
+
+                }
+                k = k + 1;
+            }
+        }
+
      }      
      fclose(datei);
            
     return 0;
 }
 
-//Funktion um Text in ein Struct zu kopieren
-
-     void text_kopieren(char ziel[], char quelle[]){
-        int i = 0;
-
-        while(quelle[i] != '\0'){
-             ziel[i] = quelle[i];
-             i = i + 1;
-        }
-        ziel[i] = '\0';
-     }
 
 
 //Breitensuche Funktion erstellen
@@ -422,7 +435,12 @@ struct Pakete p[MAX_PAKETE];
 int anzahlpakete = auftraege_einlesen("../daten/auftraege.csv", regale, result, p);
 
 
+int o = 0;
 
+while(o < result){
+    printf("Regal %c: %s, Kapazität %d, frei %d\n", regale[o].buchstabe, regale[o].kategorie, regale[o].kapazität, regale[o].frei);
+    o = o + 1;
+}
 
 
 

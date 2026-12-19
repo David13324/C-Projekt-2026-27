@@ -140,3 +140,32 @@ Herausforderungen:
 
 Ergebnisse:
 - vergleiche_texte gibt 1 zurück wenn gleich, sonst 0
+
+----------
+
+Eintrag 10 – 18.12.2026
+
+Planung:
+Auftragsdatei anlegen und Zeilen an den ; zerlegen.
+
+Herausforderungen:
+- Zähler in der Schleife verwechselt
+
+Ergebnisse:
+- auftraege.csv mit Regalen und Paketen
+- Jede Zeile wird in 4 Teile zerlegt
+
+----------
+
+Eintrag 11 – 19.12.2026
+
+Planung:
+Kategorie und Kapazität aus der CSV in die Regale eintragen.
+
+Herausforderungen:
+- Strings gehen nicht mit = zu kopieren
+- text_kopieren stand unter der Funktion, die sie aufruft
+
+Ergebnisse:
+- text_kopieren kopiert Text Buchstabe für Buchstabe
+- Alle Regale haben Kategorie, Kapazität und freien Platz
