@@ -208,7 +208,6 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
      nummer = nummer + 1;
 
      }
-     
 
       teile[i][j] = '\0';
      printf("%s | %s | %s | %s\n", teile[0], teile[1], teile[2], teile[3]); // TEST
@@ -217,6 +216,19 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
            
     return 0;
 }
+
+//Funktion um Text in ein Struct zu kopieren
+
+     void text_kopieren(char ziel[], char quelle[]){
+        int i = 0;
+
+        while(quelle[i] != '\0'){
+             ziel[i] = quelle[i];
+             i = i + 1;
+        }
+        ziel[i] = '\0';
+     }
+
 
 //Breitensuche Funktion erstellen
 
@@ -234,7 +246,7 @@ void bfs(char matrix[zeilen][spalten], int breitensuche[zeilen][spalten], int ei
     }
     breitensuche[eingang_zeile][eingang_spalte] = 0;
 
-    struct Queue p;
+struct Queue p;
 queue_init(&p);
 queue_einfügen(&p, eingang_zeile, eingang_spalte);
 
@@ -242,21 +254,21 @@ int z;
 int s;
 while(!queue_leer(&p)){
  queue_herausnehmen(&p, &z, &s);
- if((s - 1) >= 0 && (matrix[z][s-1] == '.' || matrix[z][s-1] >= 'A' && matrix[z][s-1] <= 'Z') && breitensuche[z][s - 1] == -1){              //links wird überrpüft
+ if((s - 1) >= 0 && (matrix[z][s-1] == '.' || matrix[z][s-1] >= 'A' && matrix[z][s-1] <= 'Z') && breitensuche[z][s - 1] == -1){                  //links wird überrpüft
     breitensuche[z][s-1] = breitensuche[z][s] + 1;
     if(matrix[z][s-1] == '.'){
         queue_einfügen(&p,z, s-1);
     }
  }
 
- if((s + 1) < spalten && (matrix[z][s+1] == '.' || matrix[z][s+1] >= 'A' && matrix[z][s+1] <= 'Z') && breitensuche[z][s + 1] == -1){         //rechts wird überrpüft
+ if((s + 1) < spalten && (matrix[z][s+1] == '.' || matrix[z][s+1] >= 'A' && matrix[z][s+1] <= 'Z') && breitensuche[z][s + 1] == -1){             //rechts wird überrpüft
     breitensuche[z][s + 1] = breitensuche[z][s] + 1;
     if(matrix[z][s+1] == '.'){
         queue_einfügen(&p,z, s + 1);
     }
  }
  
- if((z - 1) >= 0 && (matrix[z - 1][s] == '.' || matrix[z - 1][s] <= 'Z' && matrix[z - 1][s] >= 'A') && breitensuche[z - 1][s] == -1){           //oben wird überrpüft
+ if((z - 1) >= 0 && (matrix[z - 1][s] == '.' || matrix[z - 1][s] <= 'Z' && matrix[z - 1][s] >= 'A') && breitensuche[z - 1][s] == -1){             //oben wird überrpüft
     breitensuche[z - 1][s] = breitensuche[z][s] + 1;
     if(matrix[z - 1][s] == '.'){
         queue_einfügen(&p,z - 1, s);
