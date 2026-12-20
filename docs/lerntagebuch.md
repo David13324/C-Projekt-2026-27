@@ -163,9 +163,23 @@ Planung:
 Kategorie und Kapazität aus der CSV in die Regale eintragen.
 
 Herausforderungen:
-- Strings gehen nicht mit = zu kopieren
 - text_kopieren stand unter der Funktion, die sie aufruft
 
 Ergebnisse:
 - text_kopieren kopiert Text Buchstabe für Buchstabe
 - Alle Regale haben Kategorie, Kapazität und freien Platz
+----------
+
+Eintrag 12 – 20.12.2026
+
+Planung:
+Pakete aus der CSV einlesen und Pakete den Regalen zuweisen.
+
+Herausforderungen:
+- Zähler s wurde bei jedem Paket auf 0 gesetzt
+- name war im Struct kein Array, regal schon
+
+Ergebnisse:
+- Alle 6 Pakete werden richtig eingelesen
+- Funktion greedy_algorithmus gibt jedem Paket das nächste passende Regal
+

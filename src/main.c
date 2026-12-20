@@ -372,6 +372,42 @@ return 1;
 
 }
 
+void greedy_algorithmus(struct Pakete p[], struct Regale r[], int anzahl_pakete, int anzahl_regale){
+    int i = 0;
+    int regal = -1;
+  
+    
+
+    while(i < anzahl_pakete){
+
+        regal = - 1;
+        int k = 0;
+        while(k < anzahl_regale){
+            if(vergleiche_texte(p[i].kategorie, r[k].kategorie) && r[k].frei >= p[i].groesse && r[k].abstand != -1 && (regal == -1 || r[k].abstand < r[regal].abstand)){
+                regal = k;
+                
+
+            }
+            k = k + 1;
+        }
+        if(regal != -1){
+            p[i].regal = r[regal].buchstabe;
+            r[regal].frei = r[regal].frei - p[i].groesse;
+        }
+        i = i + 1;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
 int main(){
 
 //Queue erstellen
