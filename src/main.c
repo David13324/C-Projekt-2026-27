@@ -21,9 +21,9 @@ struct Regale{
 //struct Pakete
 
 struct Pakete{
-    char name;
+    char name[30];
     char kategorie[20];
-    char regal[5];
+    char regal;
     int groesse;
 };
 
@@ -200,6 +200,8 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
      int i = 0;
      int j = 0;
      int nummer = 0;
+     int s = 0;
+    
      while(fgets(hilfsarray, 100, datei) != NULL){
           
 
@@ -233,12 +235,24 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
                 }
                 k = k + 1;
             }
+        }else if(vergleiche_texte(teile[0], "PAKET") == 1){
+        
+            if(s < MAX_PAKETE){
+            text_kopieren(p[s].name, teile[1]);
+            text_kopieren(p[s].kategorie, teile[2]);
+            p[s].groesse = ascii_umwandlung(teile[3]);
+            p[s].regal = '-';
+
+            s = s + 1;
+
+              }
+            
         }
 
      }      
      fclose(datei);
            
-    return 0;
+    return s;
 }
 
 
@@ -442,6 +456,11 @@ while(o < result){
     o = o + 1;
 }
 
+int k = 0;
+while(k < s){
+    printf("Name %s, Kategorie %s, Regal %c, Größe %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
+    k = k + 1;
+}
 
 
 
