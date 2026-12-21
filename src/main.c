@@ -399,6 +399,41 @@ void greedy_algorithmus(struct Pakete p[], struct Regale r[], int anzahl_pakete,
 
 }
 
+// Ausgabe über Datei ergebniss.txt
+
+void ergebniss_schreiben(char dateiname[], struct Pakete pakete[], int anzahl_pakete, struct Regale regale[], int anzahl_regale ){
+    FILE *datei = fopen(dateiname, "w");
+    if(datei == NULL){
+        printf("Dateifehler: Datei %s konnte nicht erstellt werden\n", dateiname);
+        return;
+    }
+
+fprintf(datei, "Ergebnis Lagerroboter\n\n");
+int i = 0;
+
+fprintf(datei, "Regale:\n\n");
+
+while(i < anzahl_regale){
+    fprintf(datei, "Regal %c: %s, Kapazität %d, frei %d\n", regale[i].buchstabe, regale[i].kategorie, regale[i].kapazität, regale[i].frei);
+    i = i + 1;
+}
+
+fprintf(datei, "\nPakete:\n\n");
+
+int k = 0;
+while(k < anzahl_pakete){
+    if(pakete[k].regal != '-'){
+    fprintf(datei,"Name %s, Kategorie %s, Regal %c, Größe %d\n", pakete[k].name, pakete[k].kategorie, pakete[k].regal, pakete[k].groesse);
+     }else{
+        fprintf(datei, "\nName: %s, Kategorie %s, nicht einlagerbar.(kein passendes Regal!)\n", pakete[k].name, pakete[k].kategorie);
+     }
+    k = k + 1;
+}
+
+
+ fclose(datei);
+
+}
 
 
 int main(){
@@ -500,6 +535,10 @@ while(k < anzahl_pakete){
     printf("Name %s, Kategorie %s, Regal %c, Größe %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
     k = k + 1;
 }
+
+ergebniss_schreiben("../ergebnis.txt", p, anzahl_pakete, regale, anzahl_regale);
+
+
 
 
 

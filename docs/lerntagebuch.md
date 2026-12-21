@@ -182,4 +182,18 @@ Herausforderungen:
 Ergebnisse:
 - Alle 6 Pakete werden richtig eingelesen
 - Funktion greedy_algorithmus gibt jedem Paket das nächste passende Regal
+----------
+
+Eintrag 13 – 21.12.2026
+
+Planung:
+Ergebnis der Zuweisung in eine Datei ergebnis.txt schreiben.
+
+Herausforderungen:
+
+- Pakete ohne Regal wurden nicht in die Datei geschrieben
+
+Ergebnisse:
+
+- ergebnis.txt enthält alle Regale und Pakete, auch nicht einlagerbare
 
