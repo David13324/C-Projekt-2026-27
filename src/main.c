@@ -371,7 +371,7 @@ fclose(datei);
 return 1;
 
 }
-
+// Greedy Algroithmus um die Pakete den Regalen zuzuordnen
 void greedy_algorithmus(struct Pakete p[], struct Regale r[], int anzahl_pakete, int anzahl_regale){
     int i = 0;
     int regal = -1;
@@ -398,13 +398,6 @@ void greedy_algorithmus(struct Pakete p[], struct Regale r[], int anzahl_pakete,
     }
 
 }
-
-
-
-
-
-
-
 
 
 
@@ -451,9 +444,9 @@ printf("Zeile %d, Spalte %d\n", zeile, spalte);
 struct Regale regale[MAX_REGALE];
 int i = 0;
 
-int result = finde_regale_lager(matrix, regale);
+int anzahl_regale = finde_regale_lager(matrix, regale);
 
-while(i < result){
+while(i < anzahl_regale){
     printf("Regal: %c Zeile: %d Spalte: %d\n", regale[i].buchstabe, regale[i].zeile, regale[i].spalte);
     i = i + 1;
 }
@@ -482,18 +475,28 @@ printf("Der Test vergleich hat ergeben: %d\n", outcome);
 
 
 struct Pakete p[MAX_PAKETE];
-int anzahlpakete = auftraege_einlesen("../daten/auftraege.csv", regale, result, p);
+int anzahl_pakete = auftraege_einlesen("../daten/auftraege.csv", regale,anzahl_regale, p);
+
+int l = 0;
+
+while(l < anzahl_regale){
+    regale[l].abstand = breitensuche[regale[l].zeile][regale[l].spalte];
+    l = l + 1;
+}
+
+
+greedy_algorithmus(p, regale, anzahl_pakete,anzahl_regale);
 
 
 int o = 0;
 
-while(o < result){
+while(o < anzahl_regale){
     printf("Regal %c: %s, Kapazität %d, frei %d\n", regale[o].buchstabe, regale[o].kategorie, regale[o].kapazität, regale[o].frei);
     o = o + 1;
 }
 
 int k = 0;
-while(k < s){
+while(k < anzahl_pakete){
     printf("Name %s, Kategorie %s, Regal %c, Größe %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
     k = k + 1;
 }
