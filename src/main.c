@@ -206,6 +206,8 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
      int j = 0;
      int nummer = 0;
      int s = 0;
+
+     
     
      while(fgets(hilfsarray, 100, datei) != NULL){
           
@@ -213,11 +215,17 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
         i = 0;
         j = 0;
         nummer = 0;
+        int fehler = 0;
           while(hilfsarray[nummer] != '\0' && hilfsarray[nummer] != '\n' && hilfsarray[nummer] != '\r'){
              if(hilfsarray[nummer] == ';'){
+                if(i < 3){
                 teile[i][j] = '\0';
                 i = i + 1;
                 j = 0;
+                }else{
+                    fehler = 1;
+                }
+
             }else{
                 teile[i][j] = hilfsarray[nummer];
                 j = j + 1;
@@ -229,6 +237,13 @@ int auftraege_einlesen(char dateiname[], struct Regale r[], int anzahlregale, st
      }
 
         teile[i][j] = '\0';
+        if(i != 3){
+            fehler = 1;
+        }
+        if(fehler == 1){
+            printf("Ungültige Zeile: %s\n", hilfsarray);
+        }else
+
         if(vergleiche_texte(teile[0], "REGAL") == 1){
             int k = 0;
             while(k < anzahlregale){
