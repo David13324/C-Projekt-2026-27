@@ -122,6 +122,11 @@ int finde_regale_lager(char matrix[zeilen][spalten], struct Regale regale[]){
                 regale[anzahl].buchstabe = matrix[i][j];
                 regale[anzahl].zeile = i;
                 regale[anzahl].spalte = j;
+                
+                regale[anzahl].kapazität = 0;
+                regale[anzahl].kategorie[0] = '\0';
+                regale[anzahl].frei = 0;
+
                 anzahl = anzahl + 1;
                 }
                 j = j + 1;
@@ -343,6 +348,7 @@ int lager_einlesen(char matrix[zeilen][spalten], char dateiname[]){
 
 int i = 0;
 int j = 0;
+int ist_eingang = 0;
 
 while(i < zeilen){
 
@@ -360,11 +366,18 @@ while(i < zeilen && fgets(array, 100, datei) != NULL){
    
     j = 0;
     while(j < spalten - 1 && array[j] != '\n' && array[j] != '\r' && array[j] != '\0'){
+        if(array[j] == '@'){
+            ist_eingang = 1;
+        }
         matrix[i][j] = array[j];
         j = j + 1;
     }
     matrix[i][j] = '\0';
     i = i + 1;
+}
+if(ist_eingang == 0){
+    printf("Fehler: Eingang @ ist nicht vorhanden\n");
+    return 0;
 }
 
 fclose(datei);
