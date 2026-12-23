@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include "text.h"
 
 #define zeilen 13
 #define spalten 20
@@ -32,36 +33,6 @@ struct Pakete{
 
 
 
-//Funktion um ASCII Werte in einer Datei umzuwandeln in Dezimalzahlen zum weiterrechnen
-
-
-int ascii_umwandlung(char ascii[]){
-int i = 0;
-int dezimal = 0;
-while(ascii[i] != '\0'){
-    dezimal = dezimal * 10 + (ascii[i] - '0');
-    i++;
- }
- return dezimal;
-}
-
-//Funktion 2 Texte vergleichen um zu schauen ob Regal und Paket die selbe Kategorie hat
-
-
-int vergleiche_texte(char a[], char b[]){
-    int i = 0;
-
-    while(a[i] != '\0' && b[i] != '\0'){
-        if(a[i] != b[i]){
-            return 0;
-        }
-        i = i + 1;
-    }
-    if(a[i] == '\0' && b[i] == '\0'){
-        return 1;
-    }
-    return 0;
-}
 
 //Funktion und Struct für die Queue
 
@@ -180,17 +151,7 @@ void print_lager(char matrix[zeilen][spalten]){
 
 }
 
-//Funktion um Text in ein Struct zu kopieren
 
-     void text_kopieren(char ziel[], char quelle[]){
-        int i = 0;
-
-        while(quelle[i] != '\0'){
-             ziel[i] = quelle[i];
-             i = i + 1;
-        }
-        ziel[i] = '\0';
-     }
 
 //Funktion: Aufträge einlesen
 
@@ -442,7 +403,7 @@ int i = 0;
 fprintf(datei, "Regale:\n\n");
 
 while(i < anzahl_regale){
-    fprintf(datei, "Regal %c: %s, Kapazität %d, frei %d\n", regale[i].buchstabe, regale[i].kategorie, regale[i].kapazität, regale[i].frei);
+    fprintf(datei, "Regal %c: %s, Kapazitaet %d, frei %d\n", regale[i].buchstabe, regale[i].kategorie, regale[i].kapazität, regale[i].frei);
     i = i + 1;
 }
 
@@ -451,7 +412,7 @@ fprintf(datei, "\nPakete:\n\n");
 int k = 0;
 while(k < anzahl_pakete){
     if(pakete[k].regal != '-'){
-    fprintf(datei,"Name %s, Kategorie %s, Regal %c, Größe %d\n", pakete[k].name, pakete[k].kategorie, pakete[k].regal, pakete[k].groesse);
+    fprintf(datei,"Name %s, Kategorie %s, Regal %c, Groeße %d\n", pakete[k].name, pakete[k].kategorie, pakete[k].regal, pakete[k].groesse);
      }else{
         fprintf(datei, "\nName: %s, Kategorie %s, nicht einlagerbar.(kein passendes Regal!)\n", pakete[k].name, pakete[k].kategorie);
      }
@@ -554,13 +515,13 @@ greedy_algorithmus(p, regale, anzahl_pakete,anzahl_regale);
 int o = 0;
 
 while(o < anzahl_regale){
-    printf("Regal %c: %s, Kapazität %d, frei %d\n", regale[o].buchstabe, regale[o].kategorie, regale[o].kapazität, regale[o].frei);
+    printf("Regal %c: %s, Kapazitaet %d, frei %d\n", regale[o].buchstabe, regale[o].kategorie, regale[o].kapazität, regale[o].frei);
     o = o + 1;
 }
 
 int k = 0;
 while(k < anzahl_pakete){
-    printf("Name %s, Kategorie %s, Regal %c, Größe %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
+    printf("Name %s, Kategorie %s, Regal %c, Groeße %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
     k = k + 1;
 }
 
