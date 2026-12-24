@@ -1,187 +1,168 @@
-# Lagerroboter – automatische Einlagerung von Paketen
+# Lagerroboter
 
-C-Projekt 2026/27 – Algorithmen in C, 1. Semester, Fachhochschule Dornbirn
+C-Projekt 2026/27 – 1. Semester, Fachhochschule Dornbirn
 
-## Projektbeschreibung
+## Worum geht es?
 
-In einem Lager sollen eingehende Pakete in Regale einsortiert werden. Jedes Regal ist für eine feste Warenkategorie vorgesehen, zum Beispiel Bücher oder Elektronik. Ein Roboter startet am Eingang des Lagers, nimmt jeweils ein Paket auf und bringt es in ein Regal der passenden Kategorie, das noch genügend freien Platz hat. Dabei soll er möglichst kurze Wege zurücklegen.
+In meinem Projekt sortiert ein Roboter Pakete in die Regale eines Lagers. Jedes Regal hat eine feste Kategorie (z. B. Elektronik) und nur begrenzt Platz. Der Roboter startet immer am Eingang und soll jedes Paket in das **nächste** Regal mit der richtigen Kategorie bringen, das noch genug Platz hat.
 
-Geplant ist ein Programm, das einen Lagerplan sowie eine Liste von Regalen und Paketen aus Dateien einliest, für jedes Paket ein passendes Regal und den kürzesten Weg dorthin berechnet und das Ergebnis in eine Datei schreibt.
+Dafür habe ich zwei Algorithmen kombiniert:
 
-Das Projekt verbindet zwei klassische algorithmische Problemstellungen:
-
-- **Wegfindung (Routing):** kürzester Weg vom Eingang zu einem Regal in einem Raster mit Wänden
-- **Einsortieren (Bin Packing):** Verteilung von Paketen unterschiedlicher Größe auf Regale mit begrenzter Kapazität, unter Berücksichtigung der Warenkategorie
-
-## Ziele
-
-- Lagerplan sowie Regale und Pakete aus Dateien einlesen
-- Kürzeste Wege im Lager mit einer Breitensuche berechnen
-- Pakete den Regalen der passenden Kategorie zuweisen
-
+- **Breitensuche (BFS):** berechnet den kürzesten Weg vom Eingang zu jedem Regal
+- **Greedy-Zuweisung:** gibt jedem Paket das nächste passende Regal
 
 ## Rahmenbedingungen
 
-- Programmiersprache C
-- Es wird nur die Standardbibliothek `stdio.h` verwendet. Alle weiteren Hilfsmittel (Warteschlange, Umwandlung von Text in Zahlen, Textvergleich) werden selbst implementiert.
-- Statt dynamischer Speicherverwaltung werden Arrays mit fester Maximalgröße verwendet. Beim Einlesen wird geprüft, dass diese Grenzen nicht überschritten werden.
-- Ein- und Ausgabe erfolgen über einfache Textdateien.
+- nur `stdio.h`, alles andere (Queue, Text vergleichen, Text in Zahl umwandeln) habe ich selbst geschrieben
+- Arrays mit fester Größe statt dynamischem Speicher (Lager max. 13 Zeilen × 19 Spalten)
+- Ein- und Ausgabe über Textdateien
+
+## Programm starten
+
+Im Terminal:
+
+```
+cd src
+gcc *.c -o main
+.\main.exe
+```
+
+Das Programm liest die Dateien aus `daten/` und schreibt das Ergebnis in `ergebnis.txt` im Hauptordner.
 
 ## Eingabe
 
-### Lagerplan (`daten/lager.txt`)
-
-Das Lager wird als Raster aus Zeichen beschrieben. Dieses Format wurde gewählt, weil man den Plan direkt in einem Texteditor lesen und bearbeiten kann. Jedes Regal belegt genau ein Feld und wird mit einem einzelnen Buchstaben bezeichnet, damit das Programm es leicht erkennen kann.
+### Lager (`daten/lager.txt`)
 
 | Zeichen | Bedeutung |
 |---|---|
-| `#` | Wand, nicht befahrbar |
+| `#` | Wand |
 | `.` | Gang |
-| `@` | Eingang des Lagers, hier startet der Roboter |
-| `A`, `B`, `C`, … | Regal |
+| `@` | Eingang, hier startet der Roboter |
+| `A`–`Z` | Regal |
 
 ```
-##########
-#...A....#
-#........@
-#....B...#
-#........#
-#C.......#
-##########
+###################
+#....D............#
+#.................#
+#.................#
+#.................#
+#...............C.#
+#.................#
+#.................#
+#.................#
+#..A..............#
+#..........B......@
+#.................#
+###################
 ```
 
-Der Roboter kann zu einem Regal hinfahren, aber nicht durch ein Regal hindurch.
+Der Roboter kann zu einem Regal hinfahren, aber nicht durch ein Regal durch.
 
-### Regale und Pakete (`daten/auftraege.csv`)
+### Aufträge (`daten/auftraege.csv`)
 
-Jede Zeile beschreibt entweder ein Regal oder ein Paket. Die Werte sind durch Strichpunkte getrennt.
-
-- **Regal:** `REGAL;Buchstabe;Kategorie;Kapazität`
-- **Paket:** `PAKET;Bezeichnung;Kategorie;Größe`
+Jede Zeile ist entweder ein Regal oder ein Paket, getrennt mit `;`:
 
 ```
-REGAL;A;Bücher;20
+REGAL;A;Buecher;20
 REGAL;B;Elektronik;15
-REGAL;C;Elektronik;30
-PAKET;Roman;Bücher;8
+REGAL;C;Werkzeug;25
+REGAL;D;Elektronik;30
+PAKET;Roman;Buecher;8
 PAKET;Monitor;Elektronik;12
 PAKET;Kabel;Elektronik;3
 PAKET;Laptop;Elektronik;10
-PAKET;Teddybär;Spielzeug;5
+PAKET;Hammer;Werkzeug;5
+PAKET;Teddybaer;Spielzeug;4
 ```
-
-Mehrere Regale dürfen dieselbe Kategorie haben. Die Kategorie eines Regals steht fest und ändert sich während des Programms nicht.
 
 ## Ausgabe (`ergebnis.txt`)
 
-Für jedes Paket wird ausgegeben, in welches Regal es kommt, wie lang der Weg ist und wie viel Platz im Regal danach noch frei ist. Am Ende steht die gesamte Strecke des Roboters.
-
 ```
-Roman (Bücher, 8)          -> A  Weg: 6 Felder   Restplatz A: 12
-Monitor (Elektronik, 12)   -> B  Weg: 5 Felder   Restplatz B: 3
-Kabel (Elektronik, 3)      -> B  Weg: 5 Felder   Restplatz B: 0
-Laptop (Elektronik, 10)    -> C  Weg: 11 Felder  Restplatz C: 20
-Teddybär (Spielzeug, 5)    -> nicht einlagerbar (kein Regal dieser Kategorie)
-Gesamtstrecke: 54 Felder (hin und zurück)
+Ergebnis Lagerroboter
+
+Regale:
+Regal D: Elektronik, Kapazitaet 30, frei 20, Abstand 22
+Regal C: Werkzeug, Kapazitaet 25, frei 20, Abstand 7
+Regal A: Buecher, Kapazitaet 20, frei 12, Abstand 16
+Regal B: Elektronik, Kapazitaet 15, frei 0, Abstand 7
+
+Pakete:
+Name Roman, Kategorie Buecher, Regal A, Groesse 8
+Name Monitor, Kategorie Elektronik, Regal B, Groesse 12
+Name Kabel, Kategorie Elektronik, Regal B, Groesse 3
+Name Laptop, Kategorie Elektronik, Regal D, Groesse 10
+Name Hammer, Kategorie Werkzeug, Regal C, Groesse 5
+Name Teddybaer, Kategorie Spielzeug, nicht einlagerbar (kein passendes Regal)
 ```
 
-Am Laptop sieht man, wie die Zuweisung arbeitet: Regal B ist näher, aber voll, deshalb wird das weiter entfernte Regal C derselben Kategorie gewählt.
+Am Laptop sieht man gut, wie die Zuweisung funktioniert: B ist näher als D, aber nach Monitor und Kabel schon voll. Deshalb kommt der Laptop nach D.
 
-Ein Paket ist nicht einlagerbar, wenn es kein erreichbares Regal seiner Kategorie gibt oder alle Regale dieser Kategorie zu voll sind. In der Ausgabe steht dann auch der Grund.
+## Wie das Programm funktioniert
 
-## Lösungsansatz
+### Breitensuche
 
-### 1. Wegfindung mit Breitensuche (BFS)
+Die BFS startet beim Eingang und schaut sich zuerst alle Felder mit Abstand 1 an, dann alle mit Abstand 2 usw. Dafür habe ich eine eigene Queue gebaut. Weil jeder Schritt gleich viel kostet, ist der erste Weg, den die BFS zu einem Feld findet, automatisch der kürzeste. Am Anfang steht in jedem Feld `-1` (noch nicht besucht). Regale bekommen einen Abstand, werden aber nicht in die Queue gelegt, weil man nicht durch sie durchfahren kann. Steht bei einem Regal am Ende noch `-1`, ist es nicht erreichbar.
 
-Vom Eingang aus wird das Lager mit einer Breitensuche durchlaufen. Dabei werden zuerst alle Felder mit Abstand 1 besucht, dann alle mit Abstand 2 usw. Da jeder Schritt gleich viel kostet, findet die Breitensuche so automatisch den kürzesten Weg zu jedem erreichbaren Feld.
+Ich muss die BFS nur einmal laufen lassen, weil der Roboter für jedes Paket wieder beim Eingang anfängt.
 
-- **Warum BFS?** Sie ist einfach umzusetzen und liefert bei gleichen Schrittkosten garantiert den kürzesten Weg. 
-- **Laufzeit:** Jedes Feld wird höchstens einmal besucht. Die Laufzeit wächst also linear mit der Größe des Lagers (Breite × Höhe).
-- **Benötigte Datenstruktur:** eine selbst implementierte Warteschlange (Queue)
+### Greedy-Zuweisung
 
-Die BFS wird nur einmal vom Eingang aus ausgeführt, da der Roboter für jedes Paket wieder am Eingang beginnt.
+Für jedes Paket gehe ich alle Regale durch und merke mir das beste. Ein Regal kommt nur in Frage, wenn
 
-### 2. Regalzuweisung (Greedy-Strategie)
+1. die Kategorie gleich ist,
+2. genug Platz frei ist,
+3. es erreichbar ist (Abstand nicht `-1`) und
+4. es näher ist als das bisher beste.
 
-Die Pakete werden der Reihe nach bearbeitet. Für jedes Paket werden nur die Regale betrachtet, die
+Danach bekommt das Paket den Buchstaben des Regals, und die Größe wird vom freien Platz abgezogen. Wird kein Regal gefunden, ist das Paket nicht einlagerbar.
 
-1. dieselbe Kategorie wie das Paket haben,
-2. vom Eingang aus erreichbar sind und
-3. noch genug freien Platz haben.
-
-Von diesen Regalen wird das nächstgelegene gewählt. Danach wird der freie Platz des Regals verringert. Gibt es kein solches Regal, wird das Paket als nicht einlagerbar markiert.
+Greedy ist einfach und schnell, findet aber nicht immer die beste Gesamtlösung, weil jedes Paket sofort das nächste Regal nimmt und nicht an die späteren Pakete denkt.
 
 ### Ablauf
 
 ```mermaid
 flowchart TD
-    A[Start] --> B[Lagerplan einlesen]
-    B --> C[Regale und Pakete einlesen]
-    C --> D{Eingabe gültig?}
-    D -- nein --> E[Fehlermeldung ausgeben]
-    D -- ja --> F[Eingang @ und Regale im Lager finden]
-    F --> F2{Eingang gefunden?}
-    F2 -- nein --> E
-    F2 -- ja --> G[BFS vom Eingang: Abstände zu allen Regalen]
-    G --> H[Nächstes Paket nehmen]
-    H --> I{Erreichbares Regal mit gleicher Kategorie und genug Platz?}
-    I -- ja --> J[Nächstgelegenes davon wählen, Platz verringern]
-    I -- nein --> K[Paket als nicht einlagerbar markieren]
-    J --> L{Weitere Pakete?}
-    K --> L
-    L -- ja --> H
-    L -- nein --> M[Ergebnis in Datei schreiben]
-    M --> N[Ende]
+    A[Start] --> B[Lager einlesen]
+    B --> C{Datei ok und Eingang gefunden?}
+    C -- nein --> X[Fehlermeldung, Ende]
+    C -- ja --> D[Regale im Lager finden]
+    D --> E[BFS vom Eingang]
+    E --> F[Abstand in jedes Regal übernehmen]
+    F --> G[Aufträge einlesen]
+    G --> H[Greedy: jedem Paket ein Regal zuweisen]
+    H --> I[Ergebnis in ergebnis.txt schreiben]
+    I --> J[Ende]
 ```
 
-## Geplante Datenstrukturen
+## Fehlerbehandlung
 
-| Datenstruktur | Zweck | Begründung |
-|---|---|---|
-| 2D-`char`-Array | Lagerplan | Das Lager ist ein Raster, Zeile und Spalte entsprechen direkt den Array-Indizes. |
-| 2D-`int`-Array | Abstand jedes Feldes vom Eingang | Wird bei der BFS befüllt, `-1` bedeutet „noch nicht besucht“. |
-| `struct Regal` | Buchstabe, Kategorie, Position, Kapazität, freier Platz, Abstand zum Eingang | Fasst alle Daten eines Regals zusammen. |
-| `struct Paket` | Bezeichnung, Kategorie, Größe, zugewiesenes Regal | Fasst alle Daten eines Pakets zusammen. |
-| Queue (Array mit Anfangs- und Endindex) | Warteschlange für die BFS | Die BFS muss Felder in der Reihenfolge abarbeiten, in der sie entdeckt wurden. |
+- Lager- oder Auftragsdatei fehlt → Meldung
+- kein Eingang `@` im Lager → Meldung, Programm bricht ab
+- kaputte Zeile in der CSV (zu viele oder zu wenige Teile) → Meldung, Zeile wird übersprungen
+- Regal im Lager, aber nicht in der CSV → bekommt Kategorie leer und 0 Platz, also nie ein Paket
+- Paket passt in kein Regal → „nicht einlagerbar“
+- zu viele Regale, Pakete oder Queue-Einträge → Grenzen werden geprüft
 
-Für den Vergleich der Kategorien wird eine eigene Funktion zum Vergleichen zweier Texte geschrieben.
-
-## Geplantes Vorgehen
-
-1. Lager fest im Programm hinterlegen und ausgeben
-2. Eingang und Regale im Lager finden
-3. Queue implementieren und testen
-4. Breitensuche umsetzen
-5. Lagerplan aus Datei einlesen
-6. Regale und Pakete inklusive Kategorie aus der CSV-Datei einlesen
-7. Pakete den Regalen zuweisen (mit Kategorieprüfung)
-8. Ergebnis in Datei schreiben
-9. Fehlerfälle behandeln und mit verschiedenen Testdateien prüfen
+Zum Testen gibt es `daten/lager_unerreichbar.txt`. Dort ist Regal B eingemauert, deshalb kommen Monitor, Kabel und Laptop alle nach D.
 
 ## Projektstruktur
 
 ```
-├── src/        C-Quellcode
-├── daten/      Lagerpläne und Auftragsdateien zum Testen
-├── docs/       Lerntagebuch und Fahrplan
+├── src/
+│   ├── main.c          Programmablauf
+│   ├── lager.c/.h      Lager einlesen und ausgeben, Eingang und Regale finden
+│   ├── queue.c/.h      Warteschlange für die BFS
+│   ├── bfs.c/.h        Breitensuche
+│   ├── text.c/.h       Texte vergleichen, kopieren, Text in Zahl
+│   ├── auftraege.c/.h  CSV einlesen
+│   └── zuweisung.c/.h  Greedy-Zuweisung, Ergebnis schreiben
+├── daten/              Lagerpläne und Aufträge
+├── docs/               Lerntagebuch und Fahrplan
 ├── .gitignore
 └── README.md
 ```
 
-## Abgrenzung
-
-Bewusst nicht Teil des Projekts:
-
-- mehrere Roboter gleichzeitig
-- grafische Darstellung oder Animation
-- Ausweichen in Regale einer anderen Kategorie
-
-
-## Mögliche Erweiterungen
-
-- Ausweichregal für Pakete, deren Kategorie voll ist
-- Zufallsgenerator für Lagerpläne
-
 ## Dokumentation
 
 - [Lerntagebuch](docs/lerntagebuch.md)
+- [Fahrplan](docs/fahrplan.md)
