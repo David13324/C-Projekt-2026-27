@@ -11,23 +11,6 @@
 
 int main(){
 
-//Queue erstellen
-
-struct Queue first_queue;
-queue_init(&first_queue);
-
-queue_einfügen(&first_queue, 1,2);
-queue_einfügen(&first_queue, 3,4);
-queue_einfügen(&first_queue, 5,6);
-
-int z;
-int s;
-while(!queue_leer(&first_queue)){
-    queue_herausnehmen(&first_queue, &z, &s);
-    printf("Zeile %d, Spalte %d\n", z, s);
-}
-
-
 
 //Lagergrafik
 
@@ -68,19 +51,7 @@ bfs(matrix,breitensuche, zeile, spalte);
 ausgabe_bfs(breitensuche);
 
 
-//Funktion 2 Texte vergleichen Aufruf Main
-
-char test[] = "Buch";
-char test2[] = "Buecher";
-
-int outcome = vergleiche_texte(test, test2);
-printf("Der Test vergleich hat ergeben: %d\n", outcome);
-
-
-
-
 //Aufträge einlesen
-
 
 struct Pakete p[MAX_PAKETE];
 int anzahl_pakete = auftraege_einlesen("../daten/auftraege.csv", regale,anzahl_regale, p);
@@ -92,27 +63,10 @@ while(l < anzahl_regale){
     l = l + 1;
 }
 
-
 greedy_algorithmus(p, regale, anzahl_pakete,anzahl_regale);
 
 
-int o = 0;
-
-while(o < anzahl_regale){
-    printf("Regal %c: %s, Kapazitaet %d, frei %d\n", regale[o].buchstabe, regale[o].kategorie, regale[o].kapazität, regale[o].frei);
-    o = o + 1;
-}
-
-int k = 0;
-while(k < anzahl_pakete){
-    printf("Name %s, Kategorie %s, Regal %c, Groesse %d\n", p[k].name, p[k].kategorie, p[k].regal, p[k].groesse);
-    k = k + 1;
-}
-
 ergebniss_schreiben("../ergebnis.txt", p, anzahl_pakete, regale, anzahl_regale);
-
-
-
 
 
 return 0;

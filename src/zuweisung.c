@@ -48,7 +48,7 @@ int i = 0;
 fprintf(datei, "Regale:\n\n");
 
 while(i < anzahl_regale){
-    fprintf(datei, "Regal %c: %s, Kapazitaet %d, frei %d\n", regale[i].buchstabe, regale[i].kategorie, regale[i].kapazität, regale[i].frei);
+    fprintf(datei, "Regal %c: %s, Kapazitaet %d, frei %d, Abstand %d\n", regale[i].buchstabe, regale[i].kategorie, regale[i].kapazität, regale[i].frei, regale[i].abstand);
     i = i + 1;
 }
 
@@ -59,7 +59,7 @@ while(k < anzahl_pakete){
     if(pakete[k].regal != '-'){
     fprintf(datei,"Name %s, Kategorie %s, Regal %c, Groeße %d\n", pakete[k].name, pakete[k].kategorie, pakete[k].regal, pakete[k].groesse);
      }else{
-        fprintf(datei, "\nName: %s, Kategorie %s, nicht einlagerbar.(kein passendes Regal!)\n", pakete[k].name, pakete[k].kategorie);
+        fprintf(datei, "Name: %s, Kategorie %s, nicht einlagerbar.(kein passendes Regal!)\n", pakete[k].name, pakete[k].kategorie);
      }
     k = k + 1;
 }
